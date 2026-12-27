@@ -12,8 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.9.4
+      - run: unzip -q netheregg-source.zip -d unpacked
       - run: gradle build
+        working-directory: unpacked/netheregg
+      - name: Make sure the mod is really in the jar
+        run: unzip -l unpacked/netheregg/build/libs/netheregg-1.0.0.jar | grep NetherEggMod.class
       - uses: actions/upload-artifact@v4
         with:
           name: netheregg-jar
-          path: build/libs/
+          path: unpacked/netheregg/build/libs/
